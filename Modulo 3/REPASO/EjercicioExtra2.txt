@@ -1,0 +1,51 @@
+ORG 1000H
+TablaA DB 1, 2, 5, 4, 30 
+TablaB DB 1, 7, 5, 9, 7
+Sumatoria DB 77
+
+ORG 3000H
+
+;pasar por registro ambos
+;a por valor y b por referencia;a en AX, b en [BX]
+;ambos son byte y enteros positivos
+;res en DL
+
+subrutina:PUSH AX
+PUSH BX
+PUSH DX
+MOV DL,1
+LAZO:ADD DL,DL;res * 2
+INC AX;A+1
+CMP AL,[BX]
+JNZ LAZO
+MOV [BX],DL
+POP DX
+POP BX
+POP AX
+RET
+
+ORG 2000H
+MOV BX,0
+MOV BX,OFFSET TablaA
+MOV DL,OFFSET TablaB - OFFSET TablaA
+MOV DH,0
+BUCLE:PUSH BX
+MOV AL,[BX]
+ADD BX,5
+CMP BYTE PTR [BX],10
+JNS nosumo
+ADD DH,[BX]
+nosumo:CMP AL,[BX]
+JNS SIGO
+CALL subrutina
+SIGO:POP BX
+INC BX
+DEC DL
+JNZ BUCLE
+MOV BX,OFFSET sumatoria
+MOV [BX],DH
+
+HLT
+END
+
+

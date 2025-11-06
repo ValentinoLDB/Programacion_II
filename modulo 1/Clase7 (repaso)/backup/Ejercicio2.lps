@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectSession>
+    <PathDelim Value="\"/>
+    <Version Value="12"/>
+    <BuildModes Active="Default"/>
+    <Units>
+      <Unit>
+        <Filename Value="Ejercicio2.lpr"/>
+        <IsPartOfProject Value="True"/>
+        <TopLine Value="100"/>
+        <CursorPos X="37" Y="109"/>
+        <UsageCount Value="27"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="E:\Progra 2\Modulo 1\Programas utiles\TwitterEficiente.pas"/>
+        <EditorIndex Value="1"/>
+        <TopLine Value="145"/>
+        <CursorPos X="6" Y="181"/>
+        <UsageCount Value="10"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="probandocositas.pas"/>
+        <IsPartOfProject Value="True"/>
+        <IsVisibleTab Value="True"/>
+        <EditorIndex Value="2"/>
+        <CursorPos X="33" Y="10"/>
+        <UsageCount Value="20"/>
+        <Loaded Value="True"/>
+      </Unit>
+    </Units>
+    <JumpHistory HistoryIndex="18">
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="37" Column="20" TopLine="31"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="3" Column="8"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="5" Column="3"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="9" Column="15"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="16" Column="19" TopLine="5"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="94" TopLine="79"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="110" Column="3" TopLine="94"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="61" Column="13" TopLine="52"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="104" Column="17" TopLine="85"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="109" Column="53" TopLine="94"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="103" Column="26" TopLine="88"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="95" Column="17" TopLine="84"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="108" Column="29" TopLine="95"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="105" Column="34" TopLine="95"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="148" Column="28" TopLine="107"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="146" Column="4" TopLine="133"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="150" Column="23" TopLine="135"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio2.lpr"/>
+        <Caret Line="151" Column="22" TopLine="136"/>
+      </Position>
+      <Position>
+        <Filename Value="probandocositas.pas"/>
+        <Caret Line="14" Column="25"/>
+      </Position>
+    </JumpHistory>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes ActiveMode=""/>
+    </RunParams>
+  </ProjectSession>
+</CONFIG>

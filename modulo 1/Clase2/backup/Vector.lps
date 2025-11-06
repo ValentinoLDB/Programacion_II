@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectSession>
+    <PathDelim Value="\"/>
+    <Version Value="12"/>
+    <BuildModes Active="Default"/>
+    <Units>
+      <Unit>
+        <Filename Value="Vector.pas"/>
+        <IsPartOfProject Value="True"/>
+        <IsVisibleTab Value="True"/>
+        <CursorPos X="12" Y="8"/>
+        <UsageCount Value="21"/>
+        <Loaded Value="True"/>
+      </Unit>
+    </Units>
+    <JumpHistory HistoryIndex="6">
+      <Position>
+        <Filename Value="Vector.pas"/>
+        <Caret Line="80" Column="31" TopLine="54"/>
+      </Position>
+      <Position>
+        <Filename Value="Vector.pas"/>
+        <Caret Line="74" Column="30"/>
+      </Position>
+      <Position>
+        <Filename Value="Vector.pas"/>
+        <Caret Line="8" Column="14"/>
+      </Position>
+      <Position>
+        <Filename Value="Vector.pas"/>
+        <Caret Line="61" Column="14" TopLine="53"/>
+      </Position>
+      <Position>
+        <Filename Value="Vector.pas"/>
+        <Caret Line="70" Column="34" TopLine="54"/>
+      </Position>
+      <Position>
+        <Filename Value="Vector.pas"/>
+        <Caret Line="73" Column="26" TopLine="9"/>
+      </Position>
+      <Position>
+        <Filename Value="Vector.pas"/>
+        <Caret Line="8" Column="14"/>
+      </Position>
+    </JumpHistory>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes ActiveMode=""/>
+    </RunParams>
+  </ProjectSession>
+</CONFIG>

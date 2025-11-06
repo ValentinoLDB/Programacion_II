@@ -1,0 +1,66 @@
+programa ejercio3A
+
+procesos
+  proceso izquierda
+  comenzar
+    repetir 3
+      derecha
+  fin
+      
+  proceso limpiarCalle(ES cantFlor : numero ; ES cantPapel : numero )
+  comenzar
+    derecha
+    repetir 99
+      mientras(HayFlorEnLaEsquina)
+        tomarFlor
+        cantFlor:=cantFlor+1
+      mientras(HayPapelEnLaEsquina)
+        tomarPapel
+        cantPapel:=cantPapel+1
+      mover 
+    mientras(HayFlorEnLaEsquina)
+      tomarFlor
+      cantFlor:=cantFlor+1
+    mientras(HayPapelEnLaEsquina)
+      tomarPapel
+      cantPapel:=cantPapel+1  
+    izquierda    
+  fin
+  
+areas
+  areaR1:AreaP(1,1,100,1)
+  areaR2:AreaP(1,2,100,2)
+  areaR3:AreaP(1,3,100,3)
+  areaR4:AreaP(1,4,100,4)
+  
+robots
+  robot limpiador
+  variables
+    cantFlor:numero
+    cantPapel:numero
+    cantTot:numero
+  comenzar
+    cantFlor:=0
+    cantPapel:=0
+    limpiarCalle(cantFlor,cantPapel)
+    cantTot:=cantFlor+cantPapel
+    Informar('la_cantidad_de_elementos_recolectados_es',cantTot)
+    Pos(1,PosCa)
+  fin
+
+variables  
+  robot1:limpiador
+  robot2:limpiador                
+  robot3:limpiador      
+  robot4:limpiador      
+comenzar
+  AsignarArea(robot1,areaR1)        
+  AsignarArea(robot2,areaR2)
+  AsignarArea(robot3,areaR3)
+  AsignarArea(robot4,areaR4)
+  Iniciar(robot1,1,1)
+  Iniciar(robot2,1,2)
+  Iniciar(robot3,1,3)
+  Iniciar(robot4,1,4)
+fin       
+

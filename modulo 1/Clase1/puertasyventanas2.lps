@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectSession>
+    <PathDelim Value="\"/>
+    <Version Value="12"/>
+    <BuildModes Active="Default"/>
+    <Units>
+      <Unit>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <IsPartOfProject Value="True"/>
+        <IsVisibleTab Value="True"/>
+        <TopLine Value="241"/>
+        <CursorPos X="21" Y="262"/>
+        <FoldState Value=" T3i0082d"/>
+        <UsageCount Value="25"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="C:\Users\Usuario\AppData\Local\Temp\Rar$DIa9724.22620\twitter.pas"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="123"/>
+        <CursorPos X="5" Y="144"/>
+        <UsageCount Value="10"/>
+      </Unit>
+    </Units>
+    <JumpHistory HistoryIndex="20">
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="116" Column="11" TopLine="78"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="36" Column="30" TopLine="28"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="146" Column="34" TopLine="132"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="112" Column="7" TopLine="112"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="122" Column="17" TopLine="112"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="186" Column="21" TopLine="167"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="209" Column="21" TopLine="193"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="225" Column="21" TopLine="204"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="154" Column="18" TopLine="143"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="259" Column="7" TopLine="243"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="254" Column="61" TopLine="244"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="198" Column="24" TopLine="187"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="189" Column="33" TopLine="188"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="235" Column="16" TopLine="221"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="227" Column="23" TopLine="220"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="214" Column="40" TopLine="202"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="258" Column="34" TopLine="186"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="205" Column="13" TopLine="188"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="201" Column="14" TopLine="188"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="205" Column="9" TopLine="192"/>
+      </Position>
+      <Position>
+        <Filename Value="puertasyventanas2.lpr"/>
+        <Caret Line="262" Column="21" TopLine="241"/>
+      </Position>
+    </JumpHistory>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes ActiveMode=""/>
+    </RunParams>
+  </ProjectSession>
+</CONFIG>

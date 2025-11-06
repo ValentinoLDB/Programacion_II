@@ -1,0 +1,36 @@
+programa ejercicio1
+areas
+  Area1:AreaP(1,1,1,100)
+robots
+  robot tipo1
+  variables
+    flores:numero
+    esqvacias:numero
+  comenzar
+    flores:=0
+    esqvacias:=0
+    repetir 99
+      si(~HayFlorEnLaEsquina)
+        esqvacias:=esqvacias+1
+      sino
+        mientras(HayFlorEnLaEsquina)
+          tomarFlor
+      mover
+    {ultima esquina}   
+    si(~HayFlorEnLaEsquina)
+      esqvacias:=esqvacias+1
+    sino
+      mientras(HayFlorEnLaEsquina)
+        tomarFlor
+    mientras(HayFlorEnLaBolsa)
+      depositarFlor
+      flores:=flores+1
+    Informar( 'flores ' , flores)
+    Informar('esquinasvacias ',esqvacias)
+  fin
+variables
+  robot1:tipo1
+comenzar
+  AsignarArea(robot1,Area1)
+  Iniciar(robot1,1,1)      
+fin

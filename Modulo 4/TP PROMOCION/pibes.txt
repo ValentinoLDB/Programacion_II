@@ -1,0 +1,250 @@
+programa Promo-Grupo11
+procesos
+  proceso verMax(ES maxRecolector:numero; ES papMax:numero;E papeles:numero;E robotAl:numero)
+  comenzar
+    si (papeles>papMax)
+      papMax:=papeles
+      maxRecolector:=robotAl
+  fin
+
+  proceso izquierda
+  comenzar
+    repetir 3
+      derecha
+  fin
+
+  proceso juntarElementos (ES elementos:numero;ES papeles:numero)
+  comenzar
+    mientras (HayFlorEnLaEsquina)
+      tomarFlor
+      elementos:=elementos+1
+    mientras (HayPapelEnLaEsquina)
+      tomarPapel
+      elementos:=elementos+1
+      papeles:=papeles+1
+  fin
+
+  proceso recorrerCalle (E cantPasos:numero; ES elementos:numero;ES papeles:numero)
+  variables
+    miAv,miCa:numero
+  comenzar
+    izquierda
+    miAv:=PosAv
+    miCa:=PosCa
+    repetir (cantPasos)
+      juntarElementos (elementos,papeles)
+      BloquearEsquina(miAv+1,miCa)
+      mover
+      LiberarEsquina(miAv,miCa)
+      miAv:=PosAv
+      image.pngjuntarElementos (elementos,papeles)
+  fin
+
+  proceso buscarFlor(ES flor:boolean)
+  variables
+    miAv,miCa:numero
+  comenzar 
+    miAv:=PosAv{guardamos direcciones para volver}
+    miCa:=PosCa
+    BloquearEsquina(100,100){para que no choque con los demas robots}
+    Pos(100,100){a la fuente}
+    si (HayFlorEnLaEsquina)
+      tomarFlor
+      flor:=V
+    sino 
+      flor:=F
+    Pos(miAv,miCa){volvemos a la diagonal}
+    LiberarEsquina(100,100)
+  fin
+  
+  proceso diagonal(ES llegoAlFinal:boolean;E avenidaIni:numero)
+  variables  
+    flor:boolean {no es necesario saber la cantidad de flores en la diagonal} 
+    esquinas,miCa,miAv:numero
+  comenzar
+    miCa:=PosCa
+    miAv:=PosAv
+    derecha
+    flor:=F
+    esquinas:=1{la esquina en la que inicia tambien cuenta}
+    buscarFlor(flor){trae la primera flor a la esquina en el caso de que haya flores en la fuente}
+    si (HayFlorEnLaBolsa)
+      depositarFlor
+    mientras ((esquinas<8)&(PosAv<100))
+      BloquearEsquina((miAv)+1,miCa) {esquina a la derecha de la diagonal}
+      mover {una hacia la derecha}
+      LiberarEsquina(miAv,miCa) {liberamos esquina que pertenece a la diagonal}
+      miAv:=PosAv
+      derecha
+      BloquearEsquina(miAv,(miCa)-1) {bloqueamos esquina que pertenece a la diagonal}
+      mover {una hacia abajo}
+      LiberarEsquina(miAv,miCa) {liberamos esquina a la derecha de la diagonal}
+      miCa:=PosCa
+      si (flor=V){para ir solo si hubo flor en la anterior y no ir innecesariamente en caso de que no haya mas flores}
+        buscarFlor(flor)
+      si (HayFlorEnLaBolsa)
+        depositarFlor
+      esquinas:=esquinas+1
+      si ((esquinas<8)&(PosAv<100))
+        BloquearEsquina(miAv,(miCa)-1)    
+        mover
+        LiberarEsquina(miAv,miCa)
+        miCa:=PosCa
+        izquierda 
+        BloquearEsquina((miAv)+1,miCa)
+        mover
+        LiberarEsquina(miAv,miCa)
+        miAv:=PosAv
+        si (flor=V)
+          buscarFlor(flor)
+        si (HayFlorEnLaBolsa)
+          depositarFlor
+        esquinas:=esquinas+1 
+    si((esquinas=8)&(flor=V)){devolvemos la informacion de si completo o no el recorrido y si le alcanzaron las flores o no}
+      llegoAlFinal:=V
+    sino
+      llegoAlFinal:=F
+  fin
+  
+
+areas
+  calles1: AreaC(1,2,81,82)
+  calles2: AreaC(1,91,81,100) 
+  areaCord: AreaP(1,1,1,1)
+  areaFuente: AreaPC(100,100,100,100)
+  areaDiagonal: AreaC(1,83,100,90){area donde se pueden depositar flores}
+  {areas privadas para su inicio, en el caso de que no completen la diagonal, volveran a esta posicion}
+  areaR1: AreaP(2,1,2,1)
+  areaR2: AreaP(3,1,3,1) 
+  areaR3: AreaP(4,1,4,1)
+
+robots
+  robot diagonal
+  variables
+    llegueAlFinal:boolean
+    avRandom,avenidaIni,quienSoy,pasosRandom,elementos,papeles,miCa,miAv,miAvDesbloquear,miCaDesbloquear:numero
+  comenzar
+    RecibirMensaje(quienSoy,cord){asignamos numero al robot}
+    Informar(quienSoy)
+    avenidaIni:=PosAv{guardmaos avenida inicial inicial}
+    RecibirMensaje(avRandom,cord)
+    Informar(avRandom)
+    BloquearEsquina (avRandom,90) {primera esquina diagonal}
+    Pos(avRandom,90)
+    diagonal(llegueAlFinal,avenidaIni)
+    EnviarMensaje(quienSoy,cord)
+    EnviarMensaje(llegueAlFinal,cord)
+    si (llegueAlFinal=V)
+      RecibirMensaje(pasosRandom,cord)
+      miAvDesbloquear:=PosAv {para desbloquear la ultima esquina de la diagonal}
+      miCaDesbloquear:=PosCa
+      miCa:=avRandom {para posicionarse en la calle correspondiente}
+      BloquearEsquina(1,miCa)
+      Pos(1,miCa)
+      LiberarEsquina(miAvDesbloquear,miCaDesbloquear){liberamos la ult esquina de la diagonal}
+      recorrerCalle(pasosRandom,elementos,papeles){el robot recorrera la calle con el mismo 
+      numero de avenida que le toco al inicio} 
+      Informar(elementos)
+      EnviarMensaje(quienSoy,cord)
+      EnviarMensaje(papeles,cord){envia mensaje de cuantos papeles recolecto}
+      miCa:=PosCa
+      miAv:=PosAv
+      Pos(avenidaIni,1){para que vuelva a su posicion inicial luego de finalizar}
+      LiberarEsquina(miAv,miCa){libera la ultima esquina de la calle recorrida}
+    sino 
+      miAv:=PosAv
+      miCa:=PosCa
+      Pos(avenidaIni,1){no completo el recorrido o no le alcanzaron las flores, lo devolvemos a su posicion inicial}
+      LiberarEsquina(miAv,miCa){liberamos la esquina de la diagonal}
+  fin
+ 
+ 
+ 
+  robot RC
+  variables
+    avRandom,quienEs,pasosRandom,elementos,papeles,maxRecolector,papMax,cantRobots:numero
+    llegoAlFinal:boolean
+  comenzar
+    papMax:=-1
+    maxRecolector:=0
+    cantRobots:=3
+    {asignamos robots}
+    EnviarMensaje(1,r1)
+    EnviarMensaje(2,r2)
+    EnviarMensaje(3,r3)
+    {enviamos las avenidas de inicio para la diagonal}
+    Random(avRandom,2,100)
+    EnviarMensaje(avRandom,r1)
+    Random(avRandom,2,100)
+    EnviarMensaje(avRandom,r2)
+    Random(avRandom,2,100)
+    EnviarMensaje(avRandom,r3)
+    repetir 3
+      RecibirMensaje(quienEs,*)
+      si (quienEs=1)
+        RecibirMensaje(llegoAlFinal,r1)
+        si (llegoAlFinal=V)
+          Random(pasosRandom,60,80)
+          EnviarMensaje(pasosRandom,r1)
+        sino 
+          Informar('esteRobotNoLlegoAlFinal',1)
+          cantRobots:=(cantRobots)-1
+      sino
+        si (quienEs=2)
+          RecibirMensaje(llegoAlFinal,r2)
+          si (llegoAlFinal=V)
+            Random(pasosRandom,60,80)
+            EnviarMensaje(pasosRandom,r2)
+          sino 
+            Informar('esteRobotNoLlegoAlFinal',2)
+            cantRobots:=(cantRobots)-1
+        sino
+          RecibirMensaje(llegoAlFinal,r3)
+          si (llegoAlFinal=V)
+            Random(pasosRandom,60,80)
+            EnviarMensaje(pasosRandom,r3)
+          sino 
+            Informar('esteRobotNoLlegoAlFinal',3)
+            cantRobots:=(cantRobots)-1
+    {recibimos aviso de finalizacion de tarea de cada robot}
+    repetir cantRobots {si frena un robot, solo se repite 2 veces}
+      RecibirMensaje(quienEs,*)
+      si (quienEs=1)
+        RecibirMensaje(papeles,r1)
+        verMax(maxRecolector,papMax,papeles,1)
+      sino
+        si (quienEs=2)
+          RecibirMensaje(papeles,r2)
+          verMax(maxRecolector,papMax,papeles,2)
+        sino
+          RecibirMensaje(papeles,r3)
+          verMax(maxRecolector,papMax,papeles,3)    
+    Informar(maxRecolector)      
+  fin
+  
+  
+variables
+  r1,r2,r3:diagonal
+  cord:RC
+comenzar
+  AsignarArea(r1,areaR1)
+  AsignarArea(r2,areaR2)
+  AsignarArea(r3,areaR3)
+  AsignarArea(cord,areaCord)
+  AsignarArea(r1,calles1)
+  AsignarArea(r2,calles1)
+  AsignarArea(r3,calles1)
+  AsignarArea(r1,calles2)
+  AsignarArea(r2,calles2)
+  AsignarArea(r3,calles2)
+  AsignarArea(r1,areaFuente)
+  AsignarArea(r2,areaFuente)
+  AsignarArea(r3,areaFuente)
+  AsignarArea(r1,areaDiagonal)
+  AsignarArea(r2,areaDiagonal)
+  AsignarArea(r3,areaDiagonal)
+  Iniciar(cord,1,1)
+  Iniciar(r1,2,1)
+  Iniciar(r2,3,1)
+  Iniciar(r3,4,1)
+fin

@@ -1,0 +1,23 @@
+#BlueJ class context
+comment0.target=Libro
+comment1.params=codI\ cantPag\ resumen\ a\u00F1oPublicacion\ responsable\ titulo\ cantCaps\ esdebolsillo
+comment1.target=Libro(java.lang.String,\ int,\ java.lang.String,\ int,\ Responsable,\ java.lang.String,\ int,\ boolean)
+comment10.params=
+comment10.target=void\ publicar()
+comment2.params=
+comment2.target=Libro()
+comment3.params=
+comment3.target=java.lang.String\ getTitulo()
+comment4.params=titulo
+comment4.target=void\ setTitulo(java.lang.String)
+comment5.params=
+comment5.target=int\ getCantCaps()
+comment6.params=cantCaps
+comment6.target=void\ setCantCaps(int)
+comment7.params=
+comment7.target=boolean\ getEsdebolsillo()
+comment8.params=esdebolsillo
+comment8.target=void\ setEsdebolsillo(boolean)
+comment9.params=
+comment9.target=java.lang.String\ toString()
+numComments=11

@@ -1,0 +1,76 @@
+programa ejercicio1
+
+procesos
+  proceso limpiar10cuadflor(ES cont:numero)
+  comenzar
+    repetir 9
+      mientras HayFlorEnLaEsquina
+        tomarFlor
+        cont:=cont+1
+      mover
+    mientras HayFlorEnLaEsquina
+      tomarFlor
+      cont:=cont+1
+  fin  
+
+areas
+  areaR1:AreaP(1,1,1,10)
+  areaR2:AreaP(1,11,1,20)
+
+robots
+  robot competidor1
+  variables
+    cont:numero
+    otro:numero
+    diff:numero
+  comenzar
+    cont:=0
+    limpiar10cuadflor(cont)
+    EnviarMensaje(cont,robot2)
+    RecibirMensaje(otro,robot2)
+    diff:=cont - otro
+    si(diff)>0
+      EnviarMensaje(diff,robot2)
+    sino
+      RecibirMensaje(diff,robot2)
+      Informar('fui_el_menor',diff)  
+  fin
+  
+  robot competidor2
+  variables
+    cont:numero
+    otro:numero
+    diff:numero
+  comenzar
+    cont:=0
+    limpiar10cuadflor(cont)
+    EnviarMensaje(cont,robot1)
+    RecibirMensaje(otro,robot1)
+    diff:=cont - otro
+    si(diff)>0
+      EnviarMensaje(diff,robot1)
+    sino
+      RecibirMensaje(diff,robot1)
+      Informar('fui_el_menor',diff)  
+  fin
+    
+variables
+  robot1:competidor1
+  robot2:competidor2
+comenzar
+  AsignarArea(robot1,areaR1)
+  AsignarArea(robot2,areaR2)
+  Iniciar(robot1,1,1)
+  Iniciar(robot2,1,11)
+fin    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+

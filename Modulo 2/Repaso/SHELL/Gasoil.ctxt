@@ -1,0 +1,19 @@
+#BlueJ class context
+comment0.target=Gasoil
+comment1.params=numero\ importe\ playero
+comment1.target=Gasoil(int,\ double,\ Playero)
+comment2.params=
+comment2.target=Gasoil()
+comment3.params=
+comment3.target=boolean\ estalleno()
+comment4.params=p
+comment4.target=void\ a\u00F1adirpatente(java.lang.String)
+comment5.params=
+comment5.target=int\ getDimL()
+comment6.params=
+comment6.target=double\ impuestos()
+comment7.params=
+comment7.target=java.lang.String\ todasLasPatentes()
+comment8.params=
+comment8.target=java.lang.String\ toString()
+numComments=9

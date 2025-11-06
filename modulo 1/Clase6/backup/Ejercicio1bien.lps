@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectSession>
+    <PathDelim Value="\"/>
+    <Version Value="12"/>
+    <BuildModes Active="Default"/>
+    <Units>
+      <Unit>
+        <Filename Value="Ejercicio1bien.lpr"/>
+        <IsPartOfProject Value="True"/>
+        <IsVisibleTab Value="True"/>
+        <TopLine Value="268"/>
+        <CursorPos X="17" Y="282"/>
+        <FoldState Value=" T3iL0B8A3}"/>
+        <UsageCount Value="22"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="C:\Users\Usuario\AppData\Local\Temp\Rar$DIa6332.30086\Ejercicio1.pas"/>
+        <UnitName Value="ejercicio1"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="138"/>
+        <CursorPos X="5" Y="159"/>
+        <UsageCount Value="10"/>
+      </Unit>
+    </Units>
+    <JumpHistory HistoryIndex="11">
+      <Position>
+        <Filename Value="Ejercicio1bien.lpr"/>
+        <Caret Line="216" Column="22" TopLine="194"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1bien.lpr"/>
+        <Caret Line="298" Column="33" TopLine="264"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1bien.lpr"/>
+        <Caret Line="266" Column="84" TopLine="255"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1bien.lpr"/>
+        <Caret Line="278" Column="52" TopLine="260"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1bien.lpr"/>
+        <Caret Line="285" Column="35" TopLine="275"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1bien.lpr"/>
+        <Caret Line="339" Column="5" TopLine="285"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1bien.lpr"/>
+        <Caret Line="366" Column="6" TopLine="353"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1bien.lpr"/>
+        <Caret Line="292" Column="26" TopLine="278"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1bien.lpr"/>
+        <Caret Line="293" Column="35" TopLine="279"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1bien.lpr"/>
+        <Caret Line="281" Column="35" TopLine="262"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1bien.lpr"/>
+        <Caret Line="270" Column="35" TopLine="253"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1bien.lpr"/>
+        <Caret Line="212" Column="27" TopLine="199"/>
+      </Position>
+    </JumpHistory>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes ActiveMode=""/>
+    </RunParams>
+  </ProjectSession>
+</CONFIG>

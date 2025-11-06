@@ -1,0 +1,173 @@
+programa ejercicio4
+
+procesos
+  proceso LimpiarEsquina(ES cantflor:numero;ES cantpapel:numero)
+  variables
+    Avenida:numero
+    Calle:numero
+    Av:numero
+    Cal:numero
+  comenzar
+    Av:=PosAv
+    Cal:=PosCa
+    Random(Avenida,5,50)
+    Random(Calle,5,30)
+    Pos(Avenida,Calle)
+    mientras(HayFlorEnLaEsquina)
+      tomarFlor
+      cantflor:= cantflor + 1
+    mientras(HayPapelEnLaEsquina)
+      tomarPapel
+      cantpapel:= cantpapel + 1
+    Pos(Av,Cal)   
+  fin
+  
+  proceso turnos(E seleccionado:numero ; ES turno1:boolean; ES turno2: boolean; ES turno3:boolean; ES turno4:boolean)
+  comenzar
+    si (seleccionado= 1)
+      turno1:= V
+      turno2:= F
+      turno3:= F
+      turno4:= F
+    sino
+      si (seleccionado= 2)
+        turno1:= F
+        turno2:= V
+        turno3:= F
+        turno4:= F
+      sino
+        si (seleccionado= 3)
+          turno1:= F
+          turno2:= F
+          turno3:= V
+          turno4:= F
+        sino
+          turno1:= F
+          turno2:= F
+          turno3:= F
+          turno4:= V
+  fin
+  
+  proceso ObtenerQuienEsMaximo(ES maximo:numero ;E valor1:numero;E valor2:numero;E valor3:numero;E valor4:numero)
+  comenzar
+    si valor1 >= valor2
+      si valor1 >= valor3          
+        si valor1 >= valor4
+          maximo := 1
+        sino
+          maximo := 4
+      sino
+        si valor3 >= valor4                    
+          maximo := 3
+        sino
+          maximo := 4      
+    sino
+      si valor2 >= valor3  
+        si valor2 >= valor4
+          maximo := 2
+        sino
+          maximo := 4
+      sino
+        si valor3 >= valor4
+          maximo := 3
+        sino
+          maximo := 4
+  fin
+                          
+areas
+  areaR1:AreaP(7,4,7,4)
+  areaR2:AreaP(9,4,9,4)
+  areaR3:AreaP(11,4,11,4)
+  areaR4:AreaP(13,4,13,4)
+  areaVIP:AreaP(1,1,1,1)
+  areaRect:AreaPC(5,5,50,30)
+
+robots
+  robot competidor
+  variables
+    cantflor:numero
+    cantpapel:numero
+    cont:numero
+    whoiam:numero
+    turno:boolean
+  comenzar
+    cantflor:=0
+    cantpapel:=0
+    RecibirMensaje(whoiam,robotjefe)
+    repetir 20
+      RecibirMensaje(turno,robotjefe)
+      si(turno = V)
+        LimpiarEsquina(cantflor,cantpapel)
+    cont:= cantflor + cantpapel
+    EnviarMensaje(whoiam,robotjefe)
+    EnviarMensaje(cont,robotjefe)  
+  fin
+  
+  robot coordinador
+  variables
+    whois:numero
+    valor1:numero
+    valor2:numero
+    valor3:numero
+    valor4:numero
+    turno1:boolean
+    turno2:boolean
+    turno3:boolean
+    turno4:boolean
+    seleccionado:numero
+    maximo:numero
+  comenzar
+    EnviarMensaje(1,robot1)
+    EnviarMensaje(2,robot2)
+    EnviarMensaje(3,robot3)
+    EnviarMensaje(4,robot4)
+    repetir 20
+      Random(seleccionado,1,4)
+      turnos(seleccionado,turno1,turno2,turno3,turno4)
+      EnviarMensaje(turno1,robot1)
+      EnviarMensaje(turno2,robot2)
+      EnviarMensaje(turno3,robot3)
+      EnviarMensaje(turno4,robot4)
+    repetir 4
+      RecibirMensaje(whois,*)
+      si(whois=1)
+        RecibirMensaje(valor1,robot1)
+      sino
+        si(whois=2)
+          RecibirMensaje(valor2,robot2)
+        sino
+          si(whois=3)
+            RecibirMensaje(valor3,robot3)
+          sino
+            RecibirMensaje(valor4,robot4)    
+    ObtenerQuienEsMaximo(maximo,valor1,valor2,valor3,valor4)
+    Informar('el_roobot_que_mas_recolecto_es_el',maximo)
+  fin        
+        
+        
+variables
+  robot1:competidor
+  robot2:competidor
+  robot3:competidor
+  robot4:competidor
+  robotjefe:coordinador
+comenzar
+  AsignarArea(robot1,areaR1)
+  AsignarArea(robot2,areaR2)
+  AsignarArea(robot3,areaR3)
+  AsignarArea(robot4,areaR4)
+  AsignarArea(robot1,areaRect)
+  AsignarArea(robot2,areaRect)
+  AsignarArea(robot3,areaRect)
+  AsignarArea(robot4,areaRect)
+  AsignarArea(robotjefe,areaVIP)
+  Iniciar(robotjefe,1,1)
+  Iniciar(robot1,7,4)
+  Iniciar(robot2,9,4)
+  Iniciar(robot3,11,4)
+  Iniciar(robot4,13,4)
+fin
+
+
+
+

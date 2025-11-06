@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectSession>
+    <PathDelim Value="\"/>
+    <Version Value="12"/>
+    <BuildModes Active="Default"/>
+    <Units>
+      <Unit>
+        <Filename Value="Ejercicio1.lpr"/>
+        <IsPartOfProject Value="True"/>
+        <IsVisibleTab Value="True"/>
+        <TopLine Value="155"/>
+        <CursorPos X="66" Y="173"/>
+        <UsageCount Value="21"/>
+        <Loaded Value="True"/>
+      </Unit>
+    </Units>
+    <JumpHistory HistoryIndex="10">
+      <Position>
+        <Filename Value="Ejercicio1.lpr"/>
+        <Caret Line="104" Column="35" TopLine="95"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1.lpr"/>
+        <Caret Line="123" Column="13" TopLine="116"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1.lpr"/>
+        <Caret Line="5" Column="20"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1.lpr"/>
+        <Caret Line="6" Column="7"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1.lpr"/>
+        <Caret Line="116" Column="38" TopLine="110"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1.lpr"/>
+        <Caret Line="123" TopLine="116"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1.lpr"/>
+        <Caret Line="126" Column="28" TopLine="115"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1.lpr"/>
+        <Caret Line="145" Column="15" TopLine="133"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1.lpr"/>
+        <Caret Line="124" Column="26" TopLine="113"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1.lpr"/>
+        <Caret Line="144" Column="26" TopLine="129"/>
+      </Position>
+      <Position>
+        <Filename Value="Ejercicio1.lpr"/>
+        <Caret Line="172" Column="36" TopLine="154"/>
+      </Position>
+    </JumpHistory>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes ActiveMode=""/>
+    </RunParams>
+  </ProjectSession>
+</CONFIG>

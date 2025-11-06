@@ -1,0 +1,166 @@
+programa ejercicio4
+
+procesos
+  proceso ObtenerQuienEsMaximo(ES maximo:numero ;E valor1:numero;E valor2:numero;E valor3:numero;E valor4:numero)
+  comenzar
+    si valor1 >= valor2
+      si valor1 >= valor3          
+        si valor1 >= valor4
+          maximo := 1
+        sino
+          maximo := 4
+      sino
+        si valor3 >= valor4                    
+          maximo := 3
+        sino
+          maximo := 4      
+    sino
+      si valor2 >= valor3  
+        si valor2 >= valor4
+          maximo := 2
+        sino
+          maximo := 4
+      sino
+        si valor3 >= valor4
+          maximo := 3
+        sino
+          maximo := 4
+  fin
+  
+  proceso TraerFlor(ES parar:boolean)
+  variables
+    miAv:numero
+    miCa:numero
+  comenzar
+    miAv:=PosAv
+    miCa:=PosCa  
+    BloquearEsquina(11,11)
+    Pos(11,11)
+    si(HayFlorEnLaEsquina)
+      tomarFlor
+    sino
+      parar:= V
+    Pos(miAv,miCa)
+    LiberarEsquina(11,11)
+  fin      
+areas
+  areaVIP:AreaP(1,1,1,1)
+  areaR1:AreaP(4,1,4,100)
+  areaR2:AreaP(6,1,6,100)
+  areaR3:AreaP(8,1,8,100)
+  areaR4:AreaP(10,1,10,100)
+  fuente:AreaC(11,11,11,11)   
+robots 
+  robot corredor
+  variables
+    parar:boolean
+    miAv:numero
+    miCa:numero 
+    whoiam:numero
+  comenzar
+    RecibirMensaje(whoiam,robotjefe)
+    parar:=F
+    mientras(parar=F)
+      si(PosCa=100)
+        parar:=V
+      sino
+        TraerFlor(parar)
+        si(parar=F)
+          depositarFlor
+          mover
+      EnviarMensaje(whoiam,robotjefe)
+      EnviarMensaje(parar,robotjefe)
+      RecibirMensaje(parar,robotjefe)          
+    EnviarMensaje(whoiam,robotjefe)
+    EnviarMensaje(PosCa,robotjefe)     
+  fin
+  
+  robot jefe
+  variables
+    whois:numero
+    valor1:numero
+    valor2:numero
+    valor3:numero
+    valor4:numero
+    maximo:numero
+    parar:boolean
+  comenzar
+    EnviarMensaje(1,robot1)
+    EnviarMensaje(2,robot2)
+    EnviarMensaje(3,robot3)
+    EnviarMensaje(4,robot4)
+    parar:=F
+    mientras(parar = F) 
+      RecibirMensaje(whois,*)
+      si(whois=1)
+        RecibirMensaje(parar,robot1)
+      sino
+        si(whois=2)
+          RecibirMensaje(parar,robot2)
+        sino
+          si(whois=3)
+            RecibirMensaje(parar,robot3)
+          sino
+            RecibirMensaje(parar,robot4)
+      EnviarMensaje(parar,robot1)
+      EnviarMensaje(parar,robot2)
+      EnviarMensaje(parar,robot3)
+      EnviarMensaje(parar,robot4)
+    repetir 4
+      RecibirMensaje(whois,*)
+      si(whois=1)
+        RecibirMensaje(valor1,robot1)
+      sino
+        si(whois=2)
+          RecibirMensaje(valor2,robot2)
+        sino
+          si(whois=3)
+            RecibirMensaje(valor3,robot3)
+          sino
+            RecibirMensaje(valor4,robot4)
+    ObtenerQuienEsMaximo(maximo,valor1,valor2,valor3,valor4)
+    Informar('el_roobot_que_mas_avanzo_es_el',maximo)
+  fin
+variables
+  robot1:corredor
+  robot2:corredor
+  robot3:corredor
+  robot4:corredor
+  robotjefe:jefe
+comenzar
+  AsignarArea(robot1,areaR1)
+  AsignarArea(robot2,areaR2)
+  AsignarArea(robot3,areaR3)
+  AsignarArea(robot4,areaR4)
+  AsignarArea(robotjefe,areaVIP)
+  AsignarArea(robot1,fuente)
+  AsignarArea(robot2,fuente)
+  AsignarArea(robot3,fuente)
+  AsignarArea(robot4,fuente)
+  Iniciar(robotjefe,1,1)
+  Iniciar(robot1,4,1)
+  Iniciar(robot2,6,1)
+  Iniciar(robot3,8,1)
+  Iniciar(robot4,10,1)   
+fin
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,111 @@
+programa ejercicio3
+
+procesos
+  proceso izquierda
+  comenzar
+    repetir 3
+      derecha
+  fin
+
+  proceso escalonado(ES cont:numero)
+  variables
+    cantflor:numero
+    cantpapel:numero
+    alto:numero
+  comenzar
+    cantflor:=0
+    cantpapel:=0
+    repetir 4
+      {Random(alto,1,5)}
+      alto:=5
+      repetir alto
+        mientras HayFlorEnLaEsquina
+          tomarFlor
+          cantflor:=cantflor + 1
+        mientras HayPapelEnLaEsquina
+          tomarPapel
+          cantpapel:=cantpapel + 1
+        si(cantflor>cantpapel)
+          cont:=cont + 1
+        mover
+      mientras HayFlorEnLaEsquina
+        tomarFlor
+        cantflor:=cantflor + 1
+      mientras HayPapelEnLaEsquina
+        tomarPapel
+        cantpapel:=cantpapel + 1
+      si(cantflor>cantpapel)
+        cont:=cont + 1
+      derecha
+      mover
+      mientras HayFlorEnLaEsquina
+        tomarFlor
+        cantflor:=cantflor + 1
+      mientras HayPapelEnLaEsquina
+        tomarPapel
+        cantpapel:=cantpapel + 1
+      si(cantflor>cantpapel)
+        cont:=cont + 1
+      izquierda
+  fin  
+
+areas
+  areaR1:AreaP(2,1,6,21)
+  areaR2:AreaP(7,1,11,21)
+  areaR3:AreaP(12,1,16,21)
+  areaVIP:AreaP(1,1,1,1)
+
+robots
+  robot escalador
+  variables
+    cont:numero
+    whoiam:numero
+  comenzar
+    cont:=0
+    RecibirMensaje(whoiam,robotfiscal)
+    escalonado(cont)
+    EnviarMensaje(whoiam,robotfiscal)
+    EnviarMensaje(cont,robotfiscal)  
+  fin
+  
+  robot fiscalizador
+  variables
+    whois:numero
+    valor1:numero
+    valor2:numero
+    valor3:numero
+    sum:numero
+  comenzar
+    EnviarMensaje(1,robot1)
+    EnviarMensaje(2,robot2)
+    EnviarMensaje(3,robot3)
+    repetir 3
+      RecibirMensaje(whois,*)
+      si(whois=1)
+        RecibirMensaje(valor1,robot1)
+      sino
+        si(whois=2)
+          RecibirMensaje(valor2,robot2)
+        sino
+          RecibirMensaje(valor3,robot3)  
+    sum:=valor1 + valor2 + valor3
+    Informar('la_suma_total_es',sum)
+  fin        
+        
+        
+variables
+  robot1:escalador
+  robot2:escalador
+  robot3:escalador
+  robotfiscal:fiscalizador
+comenzar
+  AsignarArea(robot1,areaR1)
+  AsignarArea(robot2,areaR2)
+  AsignarArea(robot3,areaR3)
+  AsignarArea(robotfiscal,areaVIP)
+  Iniciar(robotfiscal,1,1)
+  Iniciar(robot1,2,1)
+  Iniciar(robot2,7,1)
+  Iniciar(robot3,12,1)
+fin
+

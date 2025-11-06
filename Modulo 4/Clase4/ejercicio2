@@ -1,0 +1,106 @@
+programa ejercicio2
+
+procesos
+  proceso LimpiarEsquina(E FoP:boolean)
+  comenzar   
+    si(FoP=V)
+      mientras(HayFlorEnLaEsquina)
+        tomarFlor
+    sino
+      mientras(HayPapelEnLaEsquina)
+        tomarPapel
+  fin      
+    
+areas
+  areaRF1:AreaP(6,10,6,10)
+  areaRF2:AreaP(7,10,7,10)
+  areaRP1:AreaP(8,10,8,10)
+  areaRP2:AreaP(9,10,9,10)
+  areaFloreros:AreaC(1,1,5,10)
+  areaPapeleros:AreaC(6,1,10,9)
+  areaDeposito:AreaC(10,10,10,10)
+     
+robots 
+  robot florero
+  variables
+    FoP:boolean
+    miAv:numero
+    miCa:numero
+    AvRandom:numero
+    CaRandom:numero
+  comenzar
+    miAv:=PosAv
+    miCa:=PosCa
+    FoP:=V
+    repetir 5
+      Random(AvRandom,1,5)
+      Random(CaRandom,1,10)
+      BloquearEsquina(AvRandom,CaRandom)
+      Pos(AvRandom,CaRandom)
+      LimpiarEsquina(FoP)
+      Pos(miAv,miCa)
+      LiberarEsquina(AvRandom,CaRandom)
+    BloquearEsquina(10,10)
+    Pos(10,10)
+    mientras(HayFlorEnLaBolsa)
+      depositarFlor
+    Pos(miAv,miCa)
+    LiberarEsquina(10,10)    
+  fin
+  
+  robot papelero
+  variables
+    FoP:boolean
+    miAv:numero
+    miCa:numero
+    AvRandom:numero
+    CaRandom:numero
+  comenzar
+    miAv:=PosAv
+    miCa:=PosCa
+    FoP:=F
+    repetir 3
+      Random(AvRandom,6,10)
+      Random(CaRandom,1,9)
+      BloquearEsquina(AvRandom,CaRandom)
+      Pos(AvRandom,CaRandom)
+      LimpiarEsquina(FoP)
+      Pos(miAv,miCa)
+      LiberarEsquina(AvRandom,CaRandom)
+    BloquearEsquina(10,10)
+    Pos(10,10)
+    mientras(HayPapelEnLaBolsa)
+      depositarPapel
+    Pos(miAv,miCa)
+    LiberarEsquina(10,10)
+  fin
+
+variables
+  robotF1:florero
+  robotF2:florero
+  robotP1:papelero
+  robotP2:papelero
+comenzar
+  AsignarArea(robotF1,areaRF1)
+  AsignarArea(robotF2,areaRF2)
+  AsignarArea(robotP1,areaRP1)
+  AsignarArea(robotP2,areaRP2)
+  AsignarArea(robotF1,areaFloreros)
+  AsignarArea(robotF2,areaFloreros)
+  AsignarArea(robotP1,areaPapeleros)
+  AsignarArea(robotP2,areaPapeleros)
+  AsignarArea(robotF1,areaDeposito)
+  AsignarArea(robotF2,areaDeposito)
+  AsignarArea(robotP1,areaDeposito)
+  AsignarArea(robotP2,areaDeposito)
+  Iniciar(robotF1,6,10)
+  Iniciar(robotF2,7,10)
+  Iniciar(robotP1,8,10)
+  Iniciar(robotP2,9,10)   
+fin
+
+
+
+
+
+

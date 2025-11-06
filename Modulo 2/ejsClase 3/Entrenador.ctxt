@@ -1,0 +1,21 @@
+#BlueJ class context
+comment0.target=Entrenador
+comment1.params=unNombre\ unSueldo\ unWins
+comment1.target=Entrenador(java.lang.String,\ double,\ int)
+comment2.params=
+comment2.target=Entrenador()
+comment3.params=
+comment3.target=java.lang.String\ getNombre()
+comment4.params=unNombre
+comment4.target=void\ setNombre(java.lang.String)
+comment5.params=
+comment5.target=double\ getSueldo()
+comment6.params=unSueldo
+comment6.target=void\ setSueldo(double)
+comment7.params=
+comment7.target=int\ getWins()
+comment8.params=unWins
+comment8.target=void\ setWins(int)
+comment9.params=
+comment9.target=double\ SueldoACobrar()
+numComments=10

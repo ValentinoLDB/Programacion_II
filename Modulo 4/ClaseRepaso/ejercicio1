@@ -1,0 +1,139 @@
+programa ejercicio1
+procesos 
+  proceso LimpiarCalle(ES cont:numero;E valor:numero)
+  variables
+    miAv:numero
+    miCa:numero
+  comenzar   
+    derecha
+    repetir 20
+      miAv:=PosAv
+      miCa:=PosCa
+      mientras(HayFlorEnLaEsquina)
+        tomarFlor
+        cont:=cont + 1
+      BloquearEsquina(miAv + valor,miCa)
+      mover
+      LiberarEsquina(miAv,miCa)
+  fin      
+  
+  proceso LimpiarAvenida(ES cont:numero;E valor:numero)
+  variables
+    miAv:numero
+    miCa:numero
+  comenzar   
+      repetir 15
+        miAv:=PosAv
+        miCa:=PosCa
+        mientras(HayFlorEnLaEsquina)
+          tomarFlor
+          cont:=cont + 1
+        BloquearEsquina(miAv,miCa + valor)
+        mover
+        LiberarEsquina(miAv,miCa)
+  fin
+  
+  proceso LimpiarPerimetro(ES cont:numero;E X:numero;E Y:numero)
+  variables
+    valor:numero
+    miAv:numero
+    miCa:numero 
+  comenzar
+    miAv:PosAv
+    miCa:PosCa
+    BloquearEsquina(X,Y)
+    Pos(X,Y)
+    valor:=1
+    repetir 2
+      LimpiarAvenida(cont,valor)
+      LimpiarCalle(cont,valor)
+      derecha
+      valor:=-1
+    Pos(miAv,miCa)
+    LiberarEsquina(X,Y)
+  fin
+  
+  proceso DepositarEnEsquina
+  variables
+    miAv,miCa:numero
+  comenzar
+    BloquearEsquina(10,10)
+    Pos(10,10)
+    mientras(HayFlorEnLaBolsa)
+      depositarFlor
+    Pos(miAv,miCa)
+    LiberarEsquina(10,10)
+      
+  
+areas 
+  avenidas: AreaC(97,1,100,100) 
+  areaAdm: AreaP(1,1,1,1)
+  areaEj1: AreaP(1,2,1,2)
+  areaEj2: AreaP(1,3,1,3)
+  areaEj3: AreaP(1,4,1,4)
+  areaEj4: AreaP(1,5,1,5)
+  area50: AreaPC(50,1,50,100)
+  area60: AreaPC(60,1,60,100)
+robots  
+  robot ejecutor1 
+  variables  
+    id: numero
+    X,Y:numero
+  comenzar 
+    X:=15
+    Y:15
+    LimpiarPerimetro(X,Y)
+    DepositarEnEsquina
+  fin
+  
+  robot ejecutor2 
+  variables  
+    id: numero
+    X,Y:numero
+  comenzar 
+    X:=40
+    Y:40
+    LimpiarPerimetro(X,Y)
+    DepositarEnEsquina
+  fin
+ 
+  
+variables 
+  e1,e2,e3,e4: ejecutor 
+  a1: administrador 
+comenzar 
+  AsignarArea(e1,avenidas) 
+  AsignarArea(e2,avenidas) 
+  AsignarArea(e3,avenidas) 
+  AsignarArea(e4,avenidas) 
+  AsignarArea(a1,avenidas)
+  AsignarArea(a1, areaAdm)
+  AsignarArea(e1,areaEj1)
+  AsignarArea(e2,areaEj2)
+  AsignarArea(e3,areaEj3)
+  AsignarArea(e4,areaEj4)
+  AsignarArea(e1,area50)
+  AsignarArea(e1,area60)
+  AsignarArea(e2,area50)
+  AsignarArea(e2,area60)
+  AsignarArea(e3,area50)
+  AsignarArea(e3,area60)
+  AsignarArea(e4,area50)
+  AsignarArea(e4,area60)
+  Iniciar(a1,1,1) 
+  Iniciar(e1,1,2) 
+  Iniciar(e2,1,3) 
+  Iniciar(e3,1,4) 
+  Iniciar(e4,1,5)    
+fin 
+ 
+
+
+ 
+ 
+
+
+
+
+
+

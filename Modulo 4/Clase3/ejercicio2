@@ -1,0 +1,72 @@
+programa ejercicio2
+
+procesos
+  proceso limpiar10cuadflor(ES cont:numero)
+  comenzar
+    repetir 9
+      mientras HayFlorEnLaEsquina
+        tomarFlor
+        cont:=cont+1
+      mover
+    mientras HayFlorEnLaEsquina
+      tomarFlor
+      cont:=cont+1
+  fin  
+
+areas
+  areaR1:AreaP(1,1,1,10)
+  areaR2:AreaP(1,11,1,20)
+  areaVIP:AreaP(2,1,2,1)
+
+robots
+  robot competidor
+  variables
+    cont:numero
+    whoiam:numero
+  comenzar
+    cont:=0
+    RecibirMensaje(whoiam,robotfiscal)
+    limpiar10cuadflor(cont)
+    EnviarMensaje(whoiam,robotfiscal)
+    EnviarMensaje(cont,robotfiscal)  
+  fin
+  
+  robot fiscalizador
+  variables
+    whois:numero
+    valor1:numero
+    valor2:numero
+    diff:numero
+  comenzar
+    EnviarMensaje(1,robot1)
+    EnviarMensaje(2,robot2)
+    repetir 2
+      RecibirMensaje(whois,*)
+      si(whois=1)
+        RecibirMensaje(valor1,robot1)
+      sino
+        RecibirMensaje(valor2,robot2)
+    diff:=valor1 - valor2
+    si (diff>0)
+      Informar('el_uno',diff)
+    sino
+      diff:=valor2 - valor1
+      Informar('el_dos',diff)
+  fin        
+        
+        
+variables
+  robot1:competidor
+  robot2:competidor
+  robotfiscal:fiscalizador
+comenzar
+  AsignarArea(robot1,areaR1)
+  AsignarArea(robot2,areaR2)
+  AsignarArea(robotfiscal,areaVIP)
+  Iniciar(robotfiscal,2,1)
+  Iniciar(robot1,1,1)
+  Iniciar(robot2,1,11)
+fin
+
+
+

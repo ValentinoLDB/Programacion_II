@@ -1,0 +1,25 @@
+#BlueJ class context
+comment0.target=Editorial
+comment1.params=nombreEd\ premios
+comment1.target=Editorial(java.lang.String,\ int)
+comment10.params=
+comment10.target=java.lang.String\ imprimirlibros()
+comment11.params=
+comment11.target=void\ actualizar()
+comment2.params=
+comment2.target=Editorial()
+comment3.params=l
+comment3.target=void\ a\u00F1adir(Libro)
+comment4.params=
+comment4.target=java.lang.String\ getNombreEd()
+comment5.params=nombreEd
+comment5.target=void\ setNombreEd(java.lang.String)
+comment6.params=
+comment6.target=int\ getPremios()
+comment7.params=premios
+comment7.target=void\ setPremios(int)
+comment8.params=
+comment8.target=int\ getDimL()
+comment9.params=
+comment9.target=java.lang.String\ toString()
+numComments=12

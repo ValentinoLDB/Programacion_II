@@ -1,0 +1,19 @@
+ORG 1000H
+NUM1 DB 5
+NUM2 DB 3
+resultado DB 0
+
+ORG 2000H
+
+mov Al,NUM1
+mov AH,NUM2
+
+mov DH,0
+
+MULT: ADD DH,AL
+DEC AH
+jnz MULT
+mov resultado, DH
+
+hlt
+END

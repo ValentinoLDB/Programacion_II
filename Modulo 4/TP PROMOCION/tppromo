@@ -1,0 +1,204 @@
+programa tppromo
+
+procesos
+  proceso Max2(ES max:numero;E V1:numero;E V2:numero)
+  comenzar
+    si V1>V2
+      max:=1
+    sino
+      max:=2
+  fin
+  
+  proceso LimpiarEsquina(ES cont:numero;E x:numero;E y:numero)
+  variables
+    miAv:numero
+    miCa:numero
+  comenzar
+    miAv:=PosAv
+    miCa:=PosCa
+    BloquearEsquina(x,y)
+    Pos(x,y)
+    mientras(HayPapelEnLaEsquina)
+      tomarPapel
+      cont:=cont + 1  
+    Pos(miAv,miCa)
+    LiberarEsquina(x,y)
+  fin
+  
+  proceso DepositarEnEsquina
+  variables
+    miAv:numero
+    miCa:numero
+  comenzar
+    miAv:=PosAv
+    miCa:=PosCa
+    BloquearEsquina(1,50)
+    Pos(1,50)
+    mientras (HayPapelEnLaBolsa)
+      depositarPapel
+    Pos(miAv,miCa)
+    LiberarEsquina(1,50)
+  fin 
+       
+  proceso BuscarPapel(ES sigo:boolean)
+  variables
+    miAv:numero
+    miCa:numero
+  comenzar
+    miAv:=PosAv
+    miCa:=PosCa
+    BloquearEsquina(1,50)
+    Pos(1,50)
+    si(HayPapelEnLaEsquina)
+      tomarPapel
+    sino
+      sigo:=F
+    Pos(miAv,miCa)
+    LiberarEsquina(1,50)     
+  fin
+  
+  proceso DecorarEsquina(ES cd:numero;ES cj:numero)
+  variables
+    miAv:numero
+    miCa:numero
+    y:numero
+  comenzar
+    miAv:=PosAv
+    miCa:=PosCa          
+    Random(y,1,100)
+    BloquearEsquina(100,y)
+    Pos(100,y)
+    depositarPapel
+    cd:=cd + 1
+    si(HayFlorEnLaEsquina)
+      tomarFlor
+      cj:=cj + 1
+    Pos(miAv,miCa)
+    LiberarEsquina(100,y)
+  fin
+      
+areas
+  areaJuez:AreaP(1,1,1,1)
+  areaDel:AreaC(5,5,60,30)
+  areaL1:AreaP(6,4,6,4)
+  areaL2:AreaP(8,4,8,4)
+  areaD1:AreaP(10,4,10,4)
+  areaD2:AreaP(12,4,12,4)
+  areaAv100:AreaC(100,1,100,100)
+  areaDepos:AreaC(1,50,1,50)
+
+robots
+  robot Limpiador
+  variables
+    cont:numero
+    x,y:numero
+    whoiam:numero
+  comenzar  
+    cont:=0
+    RecibirMensaje(whoiam,robotJuez)
+    repetir 10
+      Random(x,5,60)
+      Random(y,5,30)  
+      LimpiarEsquina(cont,x,y)
+    DepositarEnEsquina
+    EnviarMensaje(whoiam,robotJuez)
+    EnviarMensaje(cont,robotJuez)
+  fin  
+    
+  robot Decorador
+  variables
+    whoiam,cantdep,cantjunt:numero
+    comienzo:boolean
+    sigo:boolean
+  comenzar 
+    cantdep:=0
+    cantjunt:=0 
+    sigo:=V    
+    RecibirMensaje(whoiam,robotJuez)
+    RecibirMensaje(comienzo,robotJuez)
+    BuscarPapel(sigo)
+    si(whoiam=1)
+      EnviarMensaje(sigo,robotD2)
+    sino
+      EnviarMensaje(sigo,robotD1)  
+    mientras (sigo)
+      RecibirMensaje(sigo,*)
+      si(sigo)    
+        DecorarEsquina(cantdep,cantjunt)
+        BuscarPapel(sigo)
+        si(whoiam=1)
+          EnviarMensaje(sigo,robotD2)
+        sino
+          EnviarMensaje(sigo,robotD1)      
+    EnviarMensaje(whoiam,robotJuez)
+    EnviarMensaje(cantdep,robotJuez)
+    EnviarMensaje(cantjunt,robotJuez)
+  fin  
+  
+  robot Juez
+  variables
+    whois:numero
+    cant1:numero
+    cant2:numero
+    cantdep1,cantdep2,cantjunt1,cantjunt2:numero
+    maxDep,maxJunt:numero
+    tot:numero
+    comienzen:boolean
+  comenzar
+    EnviarMensaje(1,robotL1)
+    EnviarMensaje(2,robotL2)
+    EnviarMensaje(1,robotD1)
+    EnviarMensaje(2,robotD2)
+    repetir 2
+      RecibirMensaje(whois,*)
+      si(whois=1)
+        RecibirMensaje(cant1,robotL1)
+      sino
+        RecibirMensaje(cant2,robotL2)
+    tot:= cant1 + cant2
+    Informar('el_total_de_papeles_recolectados_es',tot)
+    comienzen:=V
+    EnviarMensaje(comienzen,robotD1)
+    EnviarMensaje(comienzen,robotD2)      
+    repetir 2
+      RecibirMensaje(whois,*)
+      si(whois=1)
+        RecibirMensaje(cantdep1,robotD1)
+        RecibirMensaje(cantjunt1,robotD1)
+      sino
+        RecibirMensaje(cantdep2,robotD2)
+        RecibirMensaje(cantjunt2,robotD2)
+    Max2(maxDep,cantdep1,cantdep2)
+    Max2(maxJunt,cantjunt1,cantjunt2)
+    Informar('el_roboot_que_mas_deposito_es_el',maxDep)
+    Informar('el_roboot_que_mas_junto_es_el',maxJunt)              
+  fin      
+  
+variables
+  robotL1:Limpiador
+  robotL2:Limpiador
+  robotD1:Decorador
+  robotD2:Decorador
+  robotJuez:Juez
+comenzar
+  AsignarArea(robotL1,areaL1)
+  AsignarArea(robotL2,areaL2)
+  AsignarArea(robotD1,areaD1)
+  AsignarArea(robotD2,areaD2)
+  AsignarArea(robotJuez,areaJuez)
+  AsignarArea(robotL1,areaDel)
+  AsignarArea(robotL2,areaDel)
+  AsignarArea(robotL1,areaDepos)
+  AsignarArea(robotL2,areaDepos)
+  AsignarArea(robotD1,areaDepos)
+  AsignarArea(robotD2,areaDepos)
+  AsignarArea(robotD1,areaAv100)
+  AsignarArea(robotD2,areaAv100)
+  Iniciar(robotJuez,1,1)
+  Iniciar(robotL1,6,4)
+  Iniciar(robotL2,8,4)
+  Iniciar(robotD1,10,4)
+  Iniciar(robotD2,12,4)
+fin 
+
+

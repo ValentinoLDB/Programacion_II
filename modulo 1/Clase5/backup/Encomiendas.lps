@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectSession>
+    <PathDelim Value="\"/>
+    <Version Value="12"/>
+    <BuildModes Active="Default"/>
+    <Units>
+      <Unit>
+        <Filename Value="Encomiendas.lpr"/>
+        <IsPartOfProject Value="True"/>
+        <IsVisibleTab Value="True"/>
+        <TopLine Value="101"/>
+        <CursorPos X="16" Y="109"/>
+        <UsageCount Value="21"/>
+        <Loaded Value="True"/>
+      </Unit>
+    </Units>
+    <JumpHistory HistoryIndex="8">
+      <Position>
+        <Filename Value="Encomiendas.lpr"/>
+        <Caret Line="76" Column="15" TopLine="57"/>
+      </Position>
+      <Position>
+        <Filename Value="Encomiendas.lpr"/>
+        <Caret Line="91" Column="24" TopLine="72"/>
+      </Position>
+      <Position>
+        <Filename Value="Encomiendas.lpr"/>
+        <Caret Line="24" Column="9" TopLine="12"/>
+      </Position>
+      <Position>
+        <Filename Value="Encomiendas.lpr"/>
+        <Caret Line="77" Column="17" TopLine="65"/>
+      </Position>
+      <Position>
+        <Filename Value="Encomiendas.lpr"/>
+        <Caret Line="70" Column="25" TopLine="57"/>
+      </Position>
+      <Position>
+        <Filename Value="Encomiendas.lpr"/>
+        <Caret Line="106" Column="44" TopLine="64"/>
+      </Position>
+      <Position>
+        <Filename Value="Encomiendas.lpr"/>
+        <Caret Line="95" Column="13" TopLine="71"/>
+      </Position>
+      <Position>
+        <Filename Value="Encomiendas.lpr"/>
+        <Caret Line="92" Column="8" TopLine="71"/>
+      </Position>
+      <Position>
+        <Filename Value="Encomiendas.lpr"/>
+        <Caret Line="93" Column="10" TopLine="71"/>
+      </Position>
+    </JumpHistory>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes ActiveMode=""/>
+    </RunParams>
+  </ProjectSession>
+</CONFIG>

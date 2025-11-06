@@ -1,0 +1,11 @@
+org 2000h
+ cmp AL,4
+ JZ THEN
+ JMP else
+ THEN: mov BL,1
+ inc CL
+ jmp FIN
+ else: mov BL,2
+ dec CL
+FIN: hlt
+end

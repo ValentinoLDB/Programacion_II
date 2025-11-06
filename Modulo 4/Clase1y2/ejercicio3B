@@ -1,0 +1,70 @@
+programa ejercicio3B
+
+procesos
+  proceso izquierda
+  comenzar
+    repetir 3
+      derecha
+  fin
+      
+  proceso DecorarCalleConFlor
+  comenzar
+    izquierda
+    repetir 99
+      si((HayFlorEnLaBolsa)&(~HayFlorEnLaEsquina))
+        depositarFlor
+      mover 
+    si((HayFlorEnLaBolsa)&(~HayFlorEnLaEsquina))
+      depositarFlor
+    derecha    
+  fin
+  
+  proceso DecorarCalleConPapel
+  comenzar
+    izquierda
+    repetir 99
+      si((HayPapelEnLaBolsa)&(~HayPapelEnLaEsquina))
+        depositarPapel
+      mover
+    si((HayPapelEnLaBolsa)&(~HayPapelEnLaEsquina))
+      depositarPapel
+    derecha     
+  fin
+  
+areas
+  areaR1:AreaP(1,1,100,1)
+  areaR2:AreaP(1,2,100,2)
+  areaR3:AreaP(1,3,100,3)
+  areaR4:AreaP(1,4,100,4)
+  
+robots
+  robot par
+  comenzar
+    DecorarCalleConPapel
+    Pos(100,PosCa)
+  fin
+  
+  robot impar
+  comenzar
+    DecorarCalleConFlor
+    Pos(100,PosCa)
+  fin
+  
+
+variables  
+  robot1:impar
+  robot2:par                
+  robot3:impar     
+  robot4:par      
+comenzar
+  AsignarArea(robot1,areaR1)        
+  AsignarArea(robot2,areaR2)
+  AsignarArea(robot3,areaR3)
+  AsignarArea(robot4,areaR4)
+  Iniciar(robot1,100,1)
+  Iniciar(robot2,100,2)
+  Iniciar(robot3,100,3)
+  Iniciar(robot4,100,4)
+fin       
+
+

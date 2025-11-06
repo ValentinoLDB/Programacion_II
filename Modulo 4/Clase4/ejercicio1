@@ -1,0 +1,134 @@
+programa ejercicio1
+
+procesos
+  proceso LimpiarCalle(ES cont:numero;E FoP:boolean;E valor:numero)
+  variables
+    miAv:numero
+    miCa:numero
+  comenzar   
+    derecha
+    si(FoP=V)
+      repetir 99
+        miAv:=PosAv
+        miCa:=PosCa
+        mientras(HayFlorEnLaEsquina)
+          tomarFlor
+          cont:=cont + 1
+        BloquearEsquina(miAv + valor,miCa)
+        mover
+        LiberarEsquina(miAv,miCa)
+    sino
+      repetir 99
+        miAv:=PosAv
+        miCa:=PosCa
+        mientras(HayPapelEnLaEsquina)
+          tomarPapel
+          cont:=cont + 1
+        BloquearEsquina(miAv + valor,miCa)
+        mover
+        LiberarEsquina(miAv,miCa)
+  fin      
+  
+  proceso LimpiarAvenida(ES cont:numero;E FoP:boolean;E valor:numero)
+  variables
+    miAv:numero
+    miCa:numero
+  comenzar   
+    si(FoP=V)
+      repetir 99
+        miAv:=PosAv
+        miCa:=PosCa
+        mientras(HayFlorEnLaEsquina)
+          tomarFlor
+          cont:=cont + 1
+        BloquearEsquina(miAv,miCa + valor)
+        mover
+        LiberarEsquina(miAv,miCa)
+    sino
+      repetir 99
+        miAv:=PosAv
+        miCa:=PosCa
+        mientras(HayPapelEnLaEsquina)
+          tomarPapel
+          cont:=cont + 1
+        BloquearEsquina(miAv,miCa + valor)
+        mover
+        LiberarEsquina(miAv,miCa)
+  fin
+  
+areas
+  areaR1:AreaP(49,50,49,50)
+  areaR2:AreaP(50,49,50,49)
+  areaAv1 : AreaC(1,1,1,100)
+  areaAv100 : AreaC(100,1,100,100)
+  areaCa1 : AreaC(2,1,99,1)
+  areaCa100:  AreaC(2,100,99,100)
+     
+robots 
+  robot florero
+  variables
+    FoP:boolean
+    cont:numero
+    valor:numero
+    miAv:numero
+    miCa:numero
+  comenzar
+    miAv:=PosAv
+    miCa:=PosCa
+    FoP:=V
+    cont:=0
+    BloquearEsquina(1,1)
+    Pos(1,1)
+    valor:=1
+    repetir 2
+      LimpiarAvenida(cont,FoP,valor)
+      LimpiarCalle(cont,FoP,valor)
+      derecha
+      valor:=-1
+    Pos(miAv,miCa)
+    LiberarEsquina(1,1)
+    Informar('cantidad_de_flores',cont)
+  fin
+  
+  robot papelero
+  variables
+    FoP:boolean
+    cont:numero
+    valor:numero
+    miAv:numero
+    miCa:numero
+  comenzar
+    miAv:=PosAv
+    miCa:=PosCa
+    FoP:=F
+    cont:=0
+    BloquearEsquina(1,1)
+    Pos(1,1)
+    valor:=1
+    repetir 2
+      LimpiarAvenida(cont,FoP,valor)
+      LimpiarCalle(cont,FoP,valor)
+      derecha
+      valor:=-1
+    Pos(miAv,miCa)
+    LiberarEsquina(1,1)
+    Informar('cantidad_de_papeles',cont)
+  fin
+
+variables
+  robot1:florero
+  robot2:papelero
+comenzar
+  AsignarArea(robot1,areaR1)
+  AsignarArea(robot2,areaR2)
+  AsignarArea(robot1,areaAv1)
+  AsignarArea(robot1,areaAv100)
+  AsignarArea(robot2,areaAv1)
+  AsignarArea(robot2,areaAv100)
+  AsignarArea(robot1,areaCa1)    
+  AsignarArea(robot1,areaCa100)
+  AsignarArea(robot2,areaCa1)  
+  AsignarArea(robot2,areaCa100)
+  Iniciar(robot1,49,50)
+  Iniciar(robot2,50,49)   
+fin

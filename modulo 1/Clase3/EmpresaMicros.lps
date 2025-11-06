@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectSession>
+    <PathDelim Value="\"/>
+    <Version Value="12"/>
+    <BuildModes Active="Default"/>
+    <Units>
+      <Unit>
+        <Filename Value="EmpresaMicros.pas"/>
+        <IsPartOfProject Value="True"/>
+        <IsVisibleTab Value="True"/>
+        <TopLine Value="176"/>
+        <CursorPos X="72" Y="139"/>
+        <UsageCount Value="26"/>
+        <Loaded Value="True"/>
+      </Unit>
+    </Units>
+    <JumpHistory HistoryIndex="13">
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="37" Column="37" TopLine="16"/>
+      </Position>
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="17" Column="34" TopLine="6"/>
+      </Position>
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="64" Column="14" TopLine="41"/>
+      </Position>
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="85" TopLine="76"/>
+      </Position>
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="147" TopLine="147"/>
+      </Position>
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="95" Column="32" TopLine="82"/>
+      </Position>
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="107" Column="48" TopLine="97"/>
+      </Position>
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="139" Column="19" TopLine="125"/>
+      </Position>
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="180" Column="34" TopLine="160"/>
+      </Position>
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="102" TopLine="85"/>
+      </Position>
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="94" Column="29" TopLine="81"/>
+      </Position>
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="110" Column="31" TopLine="84"/>
+      </Position>
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="5" Column="13"/>
+      </Position>
+      <Position>
+        <Filename Value="EmpresaMicros.pas"/>
+        <Caret Line="173" Column="21" TopLine="165"/>
+      </Position>
+    </JumpHistory>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes ActiveMode=""/>
+    </RunParams>
+  </ProjectSession>
+</CONFIG>

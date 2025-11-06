@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectSession>
+    <PathDelim Value="\"/>
+    <Version Value="12"/>
+    <BuildModes Active="Default"/>
+    <Units>
+      <Unit>
+        <Filename Value="Practicaparcial.lpr"/>
+        <IsPartOfProject Value="True"/>
+        <IsVisibleTab Value="True"/>
+        <TopLine Value="573"/>
+        <CursorPos X="8" Y="584"/>
+        <FoldState Value=" TLoC0G)"/>
+        <UsageCount Value="43"/>
+        <Loaded Value="True"/>
+      </Unit>
+    </Units>
+    <JumpHistory HistoryIndex="29">
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="340" Column="36" TopLine="327"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="336" Column="54" TopLine="320"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="357" Column="19" TopLine="353"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="362" Column="4" TopLine="350"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="378" Column="30" TopLine="357"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="386" Column="15" TopLine="386"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="425" Column="62" TopLine="408"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="416" Column="17" TopLine="411"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="429" Column="7" TopLine="427"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="428" Column="5" TopLine="407"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="465" Column="34" TopLine="447"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="488" Column="46" TopLine="473"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="446" Column="17" TopLine="436"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="490" Column="29" TopLine="474"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="446" Column="6" TopLine="441"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="448" Column="10" TopLine="437"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="5" Column="17"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="529" Column="35" TopLine="513"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="519" Column="13" TopLine="508"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="524" Column="18" TopLine="520"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="559" Column="83" TopLine="543"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="547" Column="34" TopLine="533"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="598" Column="37" TopLine="578"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="456" Column="31" TopLine="436"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="448" Column="22" TopLine="436"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="597" Column="20" TopLine="588"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="593" Column="7" TopLine="585"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="518" Column="62" TopLine="509"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="10" Column="19"/>
+      </Position>
+      <Position>
+        <Filename Value="Practicaparcial.lpr"/>
+        <Caret Line="590" Column="3" TopLine="577"/>
+      </Position>
+    </JumpHistory>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes ActiveMode=""/>
+    </RunParams>
+  </ProjectSession>
+</CONFIG>

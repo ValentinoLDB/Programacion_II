@@ -1,0 +1,48 @@
+ORG 1000H
+
+cadena DB "Valentino"
+cantVOC DB ?
+
+ORG 3000H
+;Escriba una subrutina reusable llamada SWAP. La subrutina debe recibir dos parámetros V1 y V2 por referencia
+;vía registro e intercambiar sus valores
+;RECIBE AMBOS VALORES POR REFERENCIA VIA REGISTRO
+;CX TIENE DIR V1, AX DIR V2
+SWAP:PUSH AX
+PUSH BX
+PUSH CX
+PUSH DX
+MOV BX,CX;la direccion de v1 en BX
+MOV DL,[BX];el valor de v1 en DL
+MOV BX,AX;la direccion de v2 en bx
+MOV DH,[BX];el valor de v2 en DH
+MOV [BX],DL;el valor de v1 en la direccion de v2
+MOV BX,CX;la direccion de v1 en bx
+MOV [BX],DH;el valor de v2 en la direccion de v1
+POP DX
+POP CX
+POP BX
+POP AX
+RET
+
+ORG 2000H
+
+MOV BX,OFFSET cadena
+MOV DL,OFFSET cantVOC - OFFSET cadena
+MOV DH,0
+MOV CX,BX
+PUSH BX
+ADD BX,DX
+MOV AX,BX
+DEC AX
+POP BX
+
+BUCLE:CALL SWAP
+INC CX
+DEC AX
+CMP AX,CX
+JZ FIN
+JS FIN
+JMP BUCLE
+FIN:HLT
+END

@@ -1,0 +1,12 @@
+ORG 2000H
+mov AX,10
+mov CL,0
+mov CH,10
+
+FOR:ADD AX,AX
+INC CL
+cmp CH,CL
+JNZ FOR
+
+HLT
+END

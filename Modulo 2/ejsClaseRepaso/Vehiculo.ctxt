@@ -1,0 +1,21 @@
+#BlueJ class context
+comment0.target=Vehiculo
+comment1.params=a\u00F1o\ importe\ propietario
+comment1.target=Vehiculo(int,\ double,\ Propietario)
+comment2.params=
+comment2.target=Vehiculo()
+comment3.params=
+comment3.target=int\ getA\u00F1o()
+comment4.params=a\u00F1o
+comment4.target=void\ setA\u00F1o(int)
+comment5.params=
+comment5.target=double\ getImporte()
+comment6.params=importe
+comment6.target=void\ setImporte(double)
+comment7.params=
+comment7.target=Propietario\ getPropietario()
+comment8.params=propietario
+comment8.target=void\ setPropietario(Propietario)
+comment9.params=
+comment9.target=double\ costos()
+numComments=10

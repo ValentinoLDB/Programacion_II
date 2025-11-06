@@ -1,0 +1,148 @@
+programa ejercicio3
+
+procesos
+  proceso ObtenerQuienEsMaximo(ES maximo:numero ;E valor1:numero;E valor2:numero;E valor3:numero;E valor4:numero)
+  comenzar
+    si valor1 >= valor2
+      si valor1 >= valor3          
+        si valor1 >= valor4
+          maximo := 1
+        sino
+          maximo := 4
+      sino
+        si valor3 >= valor4                    
+          maximo := 3
+        sino
+          maximo := 4      
+    sino
+      si valor2 >= valor3  
+        si valor2 >= valor4
+          maximo := 2
+        sino
+          maximo := 4
+      sino
+        si valor3 >= valor4
+          maximo := 3
+        sino
+          maximo := 4
+  fin
+      
+    
+areas
+  areaVIP:AreaP(1,1,1,1)
+  areaR1:AreaP(2,1,2,1)
+  areaR2:AreaP(3,1,3,1)
+  areaR3:AreaP(4,1,4,1)
+  areaR4:AreaP(5,1,5,1)
+  cuadrante:AreaC(2,2,10,10)   
+robots 
+  robot florero
+  variables
+    cont:numero
+    whoiam:numero
+    AvRandom:numero
+    CaRandom:numero
+    miAv:numero
+    miCa:numero
+    parar:boolean
+  comenzar
+    miAv:=PosAv
+    miCa:=PosCa
+    RecibirMensaje(whoiam,robotjefe)
+    RecibirMensaje(AvRandom,robotjefe)
+    RecibirMensaje(CaRandom,robotjefe)
+    parar:=F
+    mientras(~(parar))
+      BloquearEsquina(AvRandom,CaRandom)
+      Pos(AvRandom,CaRandom)
+      si(HayFlorEnLaEsquina)
+        tomarFlor
+        cont:=cont+1
+      sino
+        parar:=V
+      Pos(miAv,miCa)
+      LiberarEsquina(AvRandom,CaRandom)      
+    EnviarMensaje(whoiam,robotjefe)
+    EnviarMensaje(cont,robotjefe)  
+      
+  fin
+  
+  robot jefe
+  variables
+    whois:numero
+    sigan:boolean
+    AvRandom:numero
+    CaRandom:numero
+    valor1:numero
+    valor2:numero
+    valor3:numero
+    valor4:numero
+    maximo:numero
+  comenzar
+    sigan:=V
+    EnviarMensaje(1,robot1)
+    EnviarMensaje(2,robot2)
+    EnviarMensaje(3,robot3)
+    EnviarMensaje(4,robot4)
+    Random(AvRandom,2,10)
+    Random(CaRandom,2,10)
+    EnviarMensaje(AvRandom,robot1)
+    EnviarMensaje(CaRandom,robot1)
+    EnviarMensaje(AvRandom,robot2)
+    EnviarMensaje(CaRandom,robot2) 
+    EnviarMensaje(AvRandom,robot3)
+    EnviarMensaje(CaRandom,robot3)   
+    EnviarMensaje(AvRandom,robot4)
+    EnviarMensaje(CaRandom,robot4)
+    repetir 4
+      RecibirMensaje(whois,*)
+      si(whois=1)
+        RecibirMensaje(valor1,robot1)
+      sino
+        si(whois=2)
+          RecibirMensaje(valor2,robot2)
+        sino
+          si(whois=3)
+            RecibirMensaje(valor3,robot3)
+          sino
+            RecibirMensaje(valor4,robot4)
+    ObtenerQuienEsMaximo(maximo,valor1,valor2,valor3,valor4)
+    Informar('el_roobot_que_mas_recolecto_es_el',maximo)
+  fin
+variables
+  robot1:florero
+  robot2:florero
+  robot3:florero
+  robot4:florero
+  robotjefe:jefe
+comenzar
+  AsignarArea(robot1,areaR1)
+  AsignarArea(robot2,areaR2)
+  AsignarArea(robot3,areaR3)
+  AsignarArea(robot4,areaR4)
+  AsignarArea(robotjefe,areaVIP)
+  AsignarArea(robot1,cuadrante)
+  AsignarArea(robot2,cuadrante)
+  AsignarArea(robot3,cuadrante)
+  AsignarArea(robot4,cuadrante)
+  Iniciar(robotjefe,1,1)
+  Iniciar(robot1,2,1)
+  Iniciar(robot2,3,1)
+  Iniciar(robot3,4,1)
+  Iniciar(robot4,5,1)   
+fin
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

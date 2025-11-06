@@ -1,0 +1,24 @@
+ORG 1000H
+
+numero DB 0AH
+ROT DB 5
+
+ORG 3000H
+;en Al paso el num de pos a rotar
+;en AH paso el num a rotar
+ROTARIZQ:CMP AL,0
+JZ FINROT
+ADD AH,AH
+ADC AH,0
+DEC AL
+JMP ROTARIZQ
+FINROT:RET
+
+ORG 2000H
+MOV BX,OFFSET numero
+MOV AH,numero
+MOV AL,ROT
+CALL ROTARIZQ
+MOV [BX],AH;esto lo hago de onda para ver los 0 y 1 directamente
+HLT
+END
